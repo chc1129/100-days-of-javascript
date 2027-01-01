@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    --accent: #b91c1c;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: var(--accent);
+    transition: background 0.4s;
+}
+
+body[data-mode="short"] {
+    --accent: #0f766e;
+}
+
+body[data-mode="long"] {
+    --accent: #1d4ed8;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    padding: 24px;
+    border-radius: 20px;
+    background: #fff;
+    color: #1f2937;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    font-size: 1.5rem;
+}
+
+button {
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+.modes {
+    display: flex;
+    gap: 6px;
+    margin: 16px 0;
+}
+
+.modes button {
+    flex: 1;
+    padding: 10px 4px;
+    background: #f3f4f6;
+    color: #1f2937;
+    font-size: 0.8rem;
+}
+
+.modes button.active {
+    background: var(--accent);
+    color: #fff;
+}
+
+.timer {
+    position: relative;
+    width: 220px;
+    margin: 0 auto;
+}
+
+.timer svg {
+    display: block;
+    transform: rotate(-90deg);
+}
+
+.timer circle {
+    fill: none;
+    stroke-width: 10;
+}
+
+.track {
+    stroke: #e5e7eb;
+}
+
+.progress {
+    stroke: var(--accent);
+    stroke-dasharray: 100;
+}
+
+.time {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0 16px;
+}
+
+.buttons button {
+    min-width: 110px;
+    padding: 12px;
+    font-size: 1rem;
+    background: #e5e7eb;
+    color: #1f2937;
+}
+
+.buttons #start-btn {
+    background: var(--accent);
+    color: #fff;
+}
+
+.count span {
+    font-weight: 700;
+}
+
+.message {
+    min-height: 1.5em;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.settings {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 0.85rem;
+}
+
+.settings input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #9ca3af;
+    border-radius: 8px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.settings button {
+    grid-column: 1 / -1;
+    padding: 10px;
+    background: #1f2937;
+    color: #fff;
+}
